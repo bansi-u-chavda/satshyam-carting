@@ -13,11 +13,20 @@ import {
   loadStoredLanguage,
   saveStoredLanguage,
 } from './i18n';
-import type { Language, LoadType, MaterialId } from './i18n/types';
+import type {
+  KapchiGradeId,
+  Language,
+  LoadType,
+  MaterialId,
+  RetiGradeId,
+} from './i18n/types';
 import type { SiteEstimateResult } from './utils/estimator';
 import {
   createInitialInquiryState,
+  KAPCHI_GRADE_ORDER,
+  RETI_GRADE_ORDER,
   toggleMaterialSelection,
+  toggleSubGradeSelection,
   type InquiryFormState,
 } from './utils/inquiry';
 
@@ -84,27 +93,120 @@ export default function App() {
   };
 
   const handleToggleMaterial = (id: MaterialId) => {
+    setFormState((prev) => {
+      const nextMaterials = toggleMaterialSelection(prev.materials, id);
+      return {
+        ...prev,
+        materials: nextMaterials,
+        retiGrades: nextMaterials.includes('reti') ? prev.retiGrades : [],
+        kapchiGrades: nextMaterials.includes('kapchi') ? prev.kapchiGrades : [],
+      };
+    });
+  };
+
+  const handleToggleRetiGrade = (grade: RetiGradeId) => {
     setFormState((prev) => ({
       ...prev,
-      materials: toggleMaterialSelection(prev.materials, id),
+      retiGrades: toggleSubGradeSelection(
+        prev.retiGrades,
+        grade,
+        RETI_GRADE_ORDER
+      ),
     }));
   };
 
-  const handleSelectMaterialAndScroll = (id: MaterialId) => {
-    const alreadySelected = formState.materials.includes(id);
+  const handleToggleKapchiGrade = (grade: KapchiGradeId) => {
     setFormState((prev) => ({
       ...prev,
-      materials: toggleMaterialSelection(prev.materials, id),
+      kapchiGrades: toggleSubGradeSelection(
+        prev.kapchiGrades,
+        grade,
+        KAPCHI_GRADE_ORDER
+      ),
     }));
-    if (!alreadySelected) {
+  };
+
+  const handleSelectMaterialAndScroll = (id: MaterialId, gradeId?: string) => {
+    const alreadySelected = formState.materials.includes(id);
+    setFormState((prev) => {
+      const nextMaterials = alreadySelected
+        ? prev.materials
+        : toggleMaterialSelection(prev.materials, id);
+
+      let nextRetiGrades = prev.retiGrades;
+      if (
+        id === 'reti' &&
+        gradeId &&
+        (RETI_GRADE_ORDER as readonly string[]).includes(gradeId)
+      ) {
+        const typedGrade = gradeId as RetiGradeId;
+        nextRetiGrades = prev.retiGrades.includes(typedGrade)
+          ? prev.retiGrades
+          : toggleSubGradeSelection(prev.retiGrades, typedGrade, RETI_GRADE_ORDER);
+      }
+
+      let nextKapchiGrades = prev.kapchiGrades;
+      if (
+        id === 'kapchi' &&
+        gradeId &&
+        (KAPCHI_GRADE_ORDER as readonly string[]).includes(gradeId)
+      ) {
+        const typedGrade = gradeId as KapchiGradeId;
+        nextKapchiGrades = prev.kapchiGrades.includes(typedGrade)
+          ? prev.kapchiGrades
+          : toggleSubGradeSelection(
+              prev.kapchiGrades,
+              typedGrade,
+              KAPCHI_GRADE_ORDER
+            );
+      }
+
+      // If user clicks again when already selected without a new grade, toggle off cleanly
+      if (
+        alreadySelected &&
+        nextRetiGrades === prev.retiGrades &&
+        nextKapchiGrades === prev.kapchiGrades
+      ) {
+        const toggledOff = toggleMaterialSelection(prev.materials, id);
+        return {
+          ...prev,
+          materials: toggledOff,
+          retiGrades: toggledOff.includes('reti') ? prev.retiGrades : [],
+          kapchiGrades: toggledOff.includes('kapchi') ? prev.kapchiGrades : [],
+        };
+      }
+
+      return {
+        ...prev,
+        materials: nextMaterials,
+        retiGrades: nextRetiGrades,
+        kapchiGrades: nextKapchiGrades,
+      };
+    });
+
+    if (!alreadySelected || gradeId) {
       scrollToInquiry();
     }
   };
 
   const handleApplyEstimate = (estimate: SiteEstimateResult, note: string) => {
+    const defaultRetiGrades: RetiGradeId[] =
+      estimate.task === 'plaster'
+        ? ['plaster']
+        : estimate.materials.includes('reti')
+        ? ['rcc']
+        : [];
+    const defaultKapchiGrades: KapchiGradeId[] = estimate.materials.includes(
+      'kapchi'
+    )
+      ? ['20mm']
+      : [];
+
     setFormState((prev) => ({
       ...prev,
       materials: [...estimate.materials],
+      retiGrades: defaultRetiGrades,
+      kapchiGrades: defaultKapchiGrades,
       loadType: estimate.recommendedLoad,
       notes: note,
     }));
@@ -155,19 +257,21 @@ export default function App() {
           onSelectMaterialAndScroll={handleSelectMaterialAndScroll}
         />
 
-        <SiteEstimatorSection
-          dict={dict}
-          onApplyEstimate={handleApplyEstimate}
-        />
-
         <WhatsAppInquiryBuilder
           dict={dict}
           formState={formState}
           onToggleMaterial={handleToggleMaterial}
+          onToggleRetiGrade={handleToggleRetiGrade}
+          onToggleKapchiGrade={handleToggleKapchiGrade}
           onLoadTypeChange={handleLoadTypeChange}
           onAreaChange={handleAreaChange}
           onNotesChange={handleNotesChange}
           onReset={handleResetInquiry}
+        />
+
+        <SiteEstimatorSection
+          dict={dict}
+          onApplyEstimate={handleApplyEstimate}
         />
 
         <ProofAndSupplySection

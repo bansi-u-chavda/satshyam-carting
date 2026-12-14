@@ -59,7 +59,7 @@ export function SiteEstimatorSection({
   return (
     <RevealSection
       id="estimator"
-      className="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-12 sm:py-16"
+      className="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
@@ -74,7 +74,7 @@ export function SiteEstimatorSection({
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch lg:gap-8">
           {/* Left 7 Cols: 16px-Radius Work Type & Area Controls Card */}
           <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_1px_2px_rgba(13,13,13,0.04)] sm:p-7 lg:col-span-7">
             <fieldset>

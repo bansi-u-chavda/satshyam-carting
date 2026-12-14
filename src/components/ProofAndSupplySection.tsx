@@ -48,7 +48,7 @@ export function ProofAndSupplySection({
         </div>
 
         {/* Row 1: Verified Customer Quote & Proprietor Bento + Wholesale/Retail Bento */}
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch lg:gap-8">
           {/* Left 7 cols: Verified Local Reputation & Quote Bento Card (#0D0D0D contrast) */}
           <div className="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-brand-black)] bg-[var(--color-brand-black)] p-6 text-white shadow-[0_1px_2px_rgba(13,13,13,0.06)] sm:p-8 lg:col-span-7">
             <div>
@@ -83,9 +83,9 @@ export function ProofAndSupplySection({
               </blockquote>
             </div>
 
-            {/* 3-Column Verified Proof & Rating Tiles (10px Inner Radius) */}
-            <div className="mt-7 grid grid-cols-3 gap-2.5">
-              <div className="rounded-[var(--radius-inner)] border border-neutral-800 bg-neutral-950 px-3.5 py-3">
+            {/* 3-Column Verified Proof & Rating Strip with hairline dividers */}
+            <div className="mt-7 grid grid-cols-3 divide-x divide-neutral-800 border-t border-neutral-800 pt-5">
+              <div className="pr-3">
                 <div className="text-lg font-extrabold text-white tabular-nums sm:text-xl">
                   {s.googleRatingValue}
                 </div>
@@ -93,7 +93,7 @@ export function ProofAndSupplySection({
                   {s.googleRatingLabel}
                 </div>
               </div>
-              <div className="rounded-[var(--radius-inner)] border border-neutral-800 bg-neutral-950 px-3.5 py-3">
+              <div className="px-3">
                 <div className="text-lg font-extrabold text-white tabular-nums sm:text-xl">
                   {s.justdialRatingValue}
                 </div>
@@ -101,7 +101,7 @@ export function ProofAndSupplySection({
                   {s.justdialRatingLabel}
                 </div>
               </div>
-              <div className="rounded-[var(--radius-inner)] border border-neutral-800 bg-neutral-950 px-3.5 py-3">
+              <div className="pl-3">
                 <div className="text-lg font-extrabold text-[var(--color-brand-red)] tabular-nums sm:text-xl">
                   {s.tenureValue}
                 </div>
@@ -120,8 +120,8 @@ export function ProofAndSupplySection({
               </h3>
               <p className="mt-1 text-xs text-neutral-600">{s.justdialNote}</p>
 
-              <dl className="mt-5 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between gap-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
+              <dl className="mt-5 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] text-sm">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <dt className="flex items-center gap-2 text-xs font-semibold text-neutral-600 shrink-0">
                     <User className="h-3.5 w-3.5 text-[var(--color-brand-red)]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{s.specProprietorLabel}</span>
@@ -131,7 +131,7 @@ export function ProofAndSupplySection({
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <dt className="flex items-center gap-2 text-xs font-semibold text-neutral-600 shrink-0">
                     <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-brand-red)]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{s.specExperienceLabel}</span>
@@ -141,7 +141,7 @@ export function ProofAndSupplySection({
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <dt className="flex items-center gap-2 text-xs font-semibold text-neutral-600 shrink-0">
                     <MapPin className="h-3.5 w-3.5 text-[var(--color-brand-red)]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{s.specLandmarkLabel}</span>
@@ -151,7 +151,7 @@ export function ProofAndSupplySection({
                   </dd>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <dt className="flex items-center gap-2 text-xs font-semibold text-neutral-600 shrink-0">
                     <Clock className="h-3.5 w-3.5 text-[var(--color-brand-red)]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{s.specHoursLabel}</span>
@@ -163,14 +163,14 @@ export function ProofAndSupplySection({
               </dl>
             </div>
 
-            <p className="mt-4 text-xs font-medium text-neutral-500">
+            <p className="mt-4 border-t border-[var(--color-border)] pt-3 text-xs font-medium text-neutral-500">
               {dict.meta.businessName} · {dict.meta.altName}
             </p>
           </div>
         </div>
 
         {/* Row 2: Wholesale Bulk + Retail Orders Bento Tiles */}
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2 sm:mt-8 lg:gap-8">
           <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[0_1px_2px_rgba(13,13,13,0.04)]">
             <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--color-border)]">
               <span className="text-xs font-bold text-[var(--color-brand-red)]">
@@ -219,7 +219,7 @@ export function ProofAndSupplySection({
         </div>
 
         {/* Row 3: Scannable Surat Delivery Coverage Bento Card (16px card + 10px zone chips) */}
-        <div className="mt-5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_1px_2px_rgba(13,13,13,0.04)] sm:p-6">
+        <div className="mt-7 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_1px_2px_rgba(13,13,13,0.04)] sm:mt-8 sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="flex items-center gap-2 text-sm font-extrabold text-[var(--color-brand-black)]">
               <MapPin className="h-4 w-4 text-[var(--color-brand-red)] shrink-0" strokeWidth={1.75} aria-hidden="true" />

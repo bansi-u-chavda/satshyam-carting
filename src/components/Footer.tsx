@@ -45,13 +45,13 @@ export function Footer({ dict }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#estimator" className="text-neutral-200 hover:text-white">
-                  {dict.nav.estimator}
+                <a href="#inquiry" className="text-neutral-200 hover:text-white">
+                  {dict.nav.inquiry}
                 </a>
               </li>
               <li>
-                <a href="#inquiry" className="text-neutral-200 hover:text-white">
-                  {dict.nav.inquiry}
+                <a href="#estimator" className="text-neutral-200 hover:text-white">
+                  {dict.nav.estimator}
                 </a>
               </li>
               <li>

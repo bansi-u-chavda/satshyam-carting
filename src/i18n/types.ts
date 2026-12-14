@@ -4,6 +4,24 @@ export type MaterialId = 'reti' | 'eat' | 'kapchi' | 'tiles';
 
 export type LoadType = 'tractor' | 'dumper' | 'project' | 'retail';
 
+export type RetiGradeId = 'plaster' | 'rcc' | 'msand' | 'filling' | 'advice';
+
+export type KapchiGradeId =
+  | '6mm'
+  | '10mm'
+  | '20mm'
+  | '40mm'
+  | 'dust'
+  | 'advice';
+
+export interface MaterialGradeSpec {
+  id: string;
+  shortLabel: string;
+  title: string;
+  spec: string;
+  useCase: string;
+}
+
 export interface MaterialItem {
   id: MaterialId;
   index: string;
@@ -16,6 +34,8 @@ export interface MaterialItem {
   description: string;
   selectCta: string;
   selectedCta: string;
+  gradesHeading?: string;
+  grades?: MaterialGradeSpec[];
 }
 
 export interface TranslationDictionary {
@@ -167,6 +187,11 @@ export interface TranslationDictionary {
     sectionSubtitle: string;
     stepMaterials: string;
     stepMaterialsHint: string;
+    retiGradePrompt: string;
+    kapchiGradePrompt: string;
+    gradeOptionalHint: string;
+    retiGrades: Record<RetiGradeId, { chip: string; messageLabel: string }>;
+    kapchiGrades: Record<KapchiGradeId, { chip: string; messageLabel: string }>;
     stepLoadType: string;
     loads: Record<LoadType, { label: string; hint: string }>;
     stepArea: string;

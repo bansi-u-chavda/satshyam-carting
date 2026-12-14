@@ -48,8 +48,8 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
       className="bg-[var(--color-surface)] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left 6 Cols: 4 Collapsible 12px-Radius FAQ Accordion Items + Official Social Channels */}
+        <div className="grid grid-cols-1 gap-9 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Left 6 Cols: Collapsible FAQ Accordion Items + Official Social Channels */}
           <div className="lg:col-span-6">
             <p className="text-xs font-bold tracking-wide text-[var(--color-brand-red)]">
               {dict.faq.sectionKicker}
@@ -58,7 +58,7 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
               {dict.faq.sectionTitle}
             </h2>
 
-            <div className="mt-6 space-y-3">
+            <div className="mt-6 space-y-4">
               {dict.faq.items.map((item) => {
                 const isOpen = openFaqId === item.id;
                 const panelId = `faq-panel-${item.id}`;
@@ -111,7 +111,7 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
             </div>
 
             {/* Official Instagram & Facebook Business Cards */}
-            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-brand-black)] bg-[var(--color-brand-black)] p-5 text-white">
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -190,9 +190,9 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
               </div>
 
               {/* Structured Yard Details */}
-              <div className="p-5 sm:p-6">
-                <dl className="space-y-3 text-sm">
-                  <div className="rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
+              <div className="bg-[var(--color-surface)] p-5 sm:p-6">
+                <dl className="divide-y divide-[var(--color-border)] text-sm">
+                  <div className="pb-3.5">
                     <dt className="flex items-center gap-2 text-xs font-bold text-neutral-600">
                       <MapPin className="h-3.5 w-3.5 text-[var(--color-brand-red)] shrink-0" strokeWidth={1.75} aria-hidden="true" />
                       <span>{y.addressLabel}</span>
@@ -202,8 +202,8 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
                     </dd>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
+                  <div className="grid grid-cols-1 gap-4 pt-3.5 sm:grid-cols-2">
+                    <div>
                       <dt className="flex items-center gap-2 text-xs font-bold text-neutral-600">
                         <Clock className="h-3.5 w-3.5 text-[var(--color-brand-red)] shrink-0" strokeWidth={1.75} aria-hidden="true" />
                         <span>{y.hoursLabel}</span>
@@ -213,7 +213,7 @@ export function FaqAndMapSection({ dict }: FaqAndMapSectionProps) {
                       </dd>
                     </div>
 
-                    <div className="rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
+                    <div>
                       <dt className="flex items-center gap-2 text-xs font-bold text-neutral-600">
                         <User className="h-3.5 w-3.5 text-[var(--color-brand-black)] shrink-0" strokeWidth={1.75} aria-hidden="true" />
                         <span>{y.proprietorLabel}</span>

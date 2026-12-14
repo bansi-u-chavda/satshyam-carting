@@ -11,7 +11,7 @@ import { RevealSection } from './RevealSection';
 interface MaterialsSectionProps {
   dict: TranslationDictionary;
   selectedMaterials: MaterialId[];
-  onSelectMaterialAndScroll: (id: MaterialId) => void;
+  onSelectMaterialAndScroll: (id: MaterialId, gradeId?: string) => void;
 }
 
 const BASE = import.meta.env.BASE_URL;
@@ -30,12 +30,21 @@ const FILTER_OPTIONS: readonly MaterialFilter[] = [
   'roofing',
 ] as const;
 
+const DEFAULT_ACTIVE_GRADES: Partial<Record<MaterialId, string>> = {
+  reti: 'plaster',
+  eat: 'red-clay',
+  kapchi: '20mm',
+};
+
 export function MaterialsSection({
   dict,
   selectedMaterials,
   onSelectMaterialAndScroll,
 }: MaterialsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<MaterialFilter>('all');
+  const [activeGrades, setActiveGrades] = useState<
+    Partial<Record<MaterialId, string>>
+  >(DEFAULT_ACTIVE_GRADES);
   const [failedImages, setFailedImages] = useState<
     Partial<Record<MaterialId, boolean>>
   >({});
@@ -44,17 +53,6 @@ export function MaterialsSection({
 
   const handleImageError = (id: MaterialId) => {
     setFailedImages((prev) => ({ ...prev, [id]: true }));
-  };
-
-  // Asymmetric Bento spans when viewing all 4 materials (7/5 then 5/7); balanced 6/6 when filtered
-  const getBentoSpanClass = (idx: number, total: number): string => {
-    if (total === 4) {
-      return idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
-    }
-    if (total === 1) {
-      return 'lg:col-span-12';
-    }
-    return 'lg:col-span-6';
   };
 
   return (
@@ -123,21 +121,28 @@ export function MaterialsSection({
           })}
         </div>
 
-        {/* Modular Asymmetric Bento Grid (16px radius cards, 1px solid #E5E5E7 borders, subtle depth, no hover lift) */}
+        {/* Uniform, easy-to-scan 2-column Material Catalog Grid */}
         <div
           data-testid="materials-bento-grid"
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+          className={`grid grid-cols-1 gap-7 sm:gap-8 ${
+            visibleMaterialIds.length === 1 ? 'md:grid-cols-1 max-w-3xl' : 'md:grid-cols-2'
+          }`}
         >
-          {visibleMaterialIds.map((id, idx) => {
+          {visibleMaterialIds.map((id) => {
             const item = dict.materials.items[id];
             const isSelected = selectedMaterials.includes(id);
             const useFallback = Boolean(failedImages[id]);
-            const spanClass = getBentoSpanClass(idx, visibleMaterialIds.length);
+            const grades = item.grades;
+            const activeGrade =
+              grades && grades.length > 0
+                ? grades.find((g) => g.id === activeGrades[id]) ?? grades[0]
+                : undefined;
 
             return (
               <article
                 key={id}
-                className={`flex flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border bg-[var(--color-surface)] shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors duration-150 ${spanClass} ${
+                data-testid={`material-card-${id}`}
+                className={`flex flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border bg-[var(--color-surface)] shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors duration-150 ${
                   isSelected
                     ? 'border-[var(--color-brand-red)] ring-1 ring-[var(--color-brand-red)]'
                     : 'border-[var(--color-border)] hover:border-[var(--color-brand-black)]'
@@ -190,33 +195,104 @@ export function MaterialsSection({
                       {item.description}
                     </p>
 
-                    {/* 6px-Radius Grade & Use-Case Spec Tags */}
-                    <dl className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <div className="rounded-[var(--radius-badge)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
-                        <dt className="text-[11px] font-bold text-neutral-600">
-                          {item.gradeLabel}
-                        </dt>
-                        <dd className="mt-0.5 text-xs font-bold text-[var(--color-brand-black)]">
-                          {item.gradeValue}
-                        </dd>
+                    {/* Expandable / Tabbed Indian & Gujarat Construction Grade Breakdown */}
+                    {grades && grades.length > 0 && activeGrade ? (
+                      <div className="mt-4">
+                        {item.gradesHeading && (
+                          <p className="text-[11px] font-bold tracking-wide text-neutral-600">
+                            {item.gradesHeading}
+                          </p>
+                        )}
+                        <div
+                          role="tablist"
+                          aria-label={`${item.name} grades`}
+                          className="mt-2 flex flex-wrap gap-1.5"
+                        >
+                          {grades.map((grade) => {
+                            const isGradeActive = grade.id === activeGrade.id;
+                            return (
+                              <button
+                                key={grade.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={isGradeActive}
+                                onClick={() =>
+                                  setActiveGrades((prev) => ({
+                                    ...prev,
+                                    [id]: grade.id,
+                                  }))
+                                }
+                                className={`btn-mechanical min-h-[34px] rounded-[var(--radius-btn)] border px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
+                                  isGradeActive
+                                    ? 'border-[var(--color-brand-red)] bg-[var(--color-brand-red)] text-white'
+                                    : 'border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-brand-black)] hover:border-[var(--color-brand-black)]'
+                                }`}
+                              >
+                                {grade.shortLabel}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div
+                          role="tabpanel"
+                          data-testid={`grade-detail-${id}`}
+                          className="mt-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3"
+                        >
+                          <p className="text-xs font-extrabold text-[var(--color-brand-black)] sm:text-sm">
+                            {activeGrade.title}
+                          </p>
+                          <dl className="mt-2.5 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] text-xs">
+                            <div className="py-2">
+                              <dt className="font-bold text-neutral-600">
+                                {item.gradeLabel}
+                              </dt>
+                              <dd className="mt-0.5 font-semibold text-[var(--color-brand-black)]">
+                                {activeGrade.spec}
+                              </dd>
+                            </div>
+                            <div className="pt-2">
+                              <dt className="font-bold text-neutral-600">
+                                {item.useCaseLabel}
+                              </dt>
+                              <dd className="mt-0.5 font-medium text-[var(--color-text)]">
+                                {activeGrade.useCase}
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
                       </div>
-                      <div className="rounded-[var(--radius-badge)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5">
-                        <dt className="text-[11px] font-bold text-neutral-600">
-                          {item.useCaseLabel}
-                        </dt>
-                        <dd className="mt-0.5 text-xs font-semibold text-[var(--color-text)]">
-                          {item.useCaseValue}
-                        </dd>
-                      </div>
-                    </dl>
+                    ) : (
+                      /* Single-level Spec Panel with hairline divider */
+                      <dl className="mt-4 divide-y divide-[var(--color-border)] rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 text-xs">
+                        <div className="py-2">
+                          <dt className="font-bold text-neutral-600">
+                            {item.gradeLabel}
+                          </dt>
+                          <dd className="mt-0.5 font-semibold text-[var(--color-brand-black)]">
+                            {item.gradeValue}
+                          </dd>
+                        </div>
+                        <div className="py-2">
+                          <dt className="font-bold text-neutral-600">
+                            {item.useCaseLabel}
+                          </dt>
+                          <dd className="mt-0.5 font-medium text-[var(--color-text)]">
+                            {item.useCaseValue}
+                          </dd>
+                        </div>
+                      </dl>
+                    )}
                   </div>
                 </div>
 
-                {/* One-Tap 12px-Radius Select for Quote Action Footer */}
+                {/* One-Tap 8px-Radius Select for Quote Action Footer */}
                 <div className="px-5 pb-5 sm:px-6 sm:pb-6">
                   <button
                     type="button"
-                    onClick={() => onSelectMaterialAndScroll(id)}
+                    onClick={() =>
+                      onSelectMaterialAndScroll(id, activeGrade?.id)
+                    }
                     aria-pressed={isSelected}
                     className={`btn-mechanical flex w-full min-h-[46px] items-center justify-center gap-2 rounded-[var(--radius-btn)] px-4 py-2.5 text-sm font-bold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
                       isSelected

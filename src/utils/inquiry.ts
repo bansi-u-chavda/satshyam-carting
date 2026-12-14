@@ -1,4 +1,10 @@
-import type { LoadType, MaterialId, TranslationDictionary } from '../i18n/types';
+import type {
+  KapchiGradeId,
+  LoadType,
+  MaterialId,
+  RetiGradeId,
+  TranslationDictionary,
+} from '../i18n/types';
 
 export const WHATSAPP_NUMBER = '919979966877';
 export const PHONE_TEL_HREF = 'tel:+919979966877';
@@ -15,6 +21,23 @@ export const MATERIAL_ORDER: readonly MaterialId[] = [
   'eat',
   'kapchi',
   'tiles',
+] as const;
+
+export const RETI_GRADE_ORDER: readonly RetiGradeId[] = [
+  'plaster',
+  'rcc',
+  'msand',
+  'filling',
+  'advice',
+] as const;
+
+export const KAPCHI_GRADE_ORDER: readonly KapchiGradeId[] = [
+  '6mm',
+  '10mm',
+  '20mm',
+  '40mm',
+  'dust',
+  'advice',
 ] as const;
 
 export type MaterialFilter = 'all' | 'rcc' | 'masonry' | 'roofing';
@@ -44,6 +67,8 @@ export const LOAD_ORDER: readonly LoadType[] = [
 
 export interface InquiryFormState {
   materials: MaterialId[];
+  retiGrades: RetiGradeId[];
+  kapchiGrades: KapchiGradeId[];
   loadType: LoadType;
   deliveryArea: string;
   notes: string;
@@ -60,6 +85,8 @@ export interface InquiryValidationResult {
 export function createInitialInquiryState(): InquiryFormState {
   return {
     materials: [],
+    retiGrades: [],
+    kapchiGrades: [],
     loadType: 'dumper',
     deliveryArea: '',
     notes: '',
@@ -76,6 +103,25 @@ export function toggleMaterialSelection(
   }
   // Keep deterministic catalog order in preview & WhatsApp message
   return MATERIAL_ORDER.filter((id) => id === target || current.includes(id));
+}
+
+/**
+ * Toggles a sub-grade chip while keeping canonical grade order.
+ * Selecting 'advice' clears specific grades; selecting any specific grade clears 'advice'.
+ */
+export function toggleSubGradeSelection<T extends string>(
+  current: T[],
+  target: T,
+  order: readonly T[]
+): T[] {
+  if (target === 'advice') {
+    return current.includes(target) ? [] : [target];
+  }
+  const withoutAdvice = current.filter((g) => g !== 'advice');
+  if (withoutAdvice.includes(target)) {
+    return withoutAdvice.filter((g) => g !== target);
+  }
+  return order.filter((g) => g === target || withoutAdvice.includes(g));
 }
 
 export function validateInquiry(
@@ -101,7 +147,23 @@ export function buildWhatsAppMessage(
 
   const selectedNames = state.materials.map((id) => {
     const item = dict.materials.items[id];
-    return `${item.name} (${item.localName})`;
+    const baseLabel = `${item.name} (${item.localName})`;
+
+    if (id === 'reti' && state.retiGrades.length > 0) {
+      const gradeLabels = state.retiGrades.map(
+        (g) => dict.inquiry.retiGrades[g].messageLabel
+      );
+      return `${baseLabel} — ${gradeLabels.join(', ')}`;
+    }
+
+    if (id === 'kapchi' && state.kapchiGrades.length > 0) {
+      const gradeLabels = state.kapchiGrades.map(
+        (g) => dict.inquiry.kapchiGrades[g].messageLabel
+      );
+      return `${baseLabel} — ${gradeLabels.join(', ')}`;
+    }
+
+    return baseLabel;
   });
 
   const loadLabel = dict.inquiry.loads[state.loadType].label;

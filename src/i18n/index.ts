@@ -10,21 +10,21 @@ export const dictionaries: Record<Language, TranslationDictionary> = {
 };
 
 export function getDictionary(lang: Language): TranslationDictionary {
-  return dictionaries[lang] ?? dictionaries.en;
+  return dictionaries[lang] ?? dictionaries.gu;
 }
 
 export function parseStoredLanguage(value: string | null | undefined): Language {
-  return value === 'gu' ? 'gu' : 'en';
+  return value === 'en' ? 'en' : 'gu';
 }
 
 export function loadStoredLanguage(): Language {
   if (typeof window === 'undefined') {
-    return 'en';
+    return 'gu';
   }
   try {
     return parseStoredLanguage(window.localStorage.getItem(LANG_STORAGE_KEY));
   } catch {
-    return 'en';
+    return 'gu';
   }
 }
 

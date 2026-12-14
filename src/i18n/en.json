@@ -74,41 +74,127 @@
       "reti": {
         "id": "reti",
         "index": "01",
-        "name": "River Sand",
+        "name": "River Sand & M-Sand",
         "localName": "Reti / રેતી",
-        "gradeLabel": "Specification",
-        "gradeValue": "Clean, graded natural river sand",
-        "useCaseLabel": "Primary Uses",
-        "useCaseValue": "RCC slabs, smooth plastering & brickwork",
-        "description": "Silt-controlled graded construction sand screened for strong mortar bonding and clean RCC pouring across residential and commercial sites.",
+        "gradeLabel": "Grain & Spec",
+        "gradeValue": "Fine Plaster, Coarse RCC, M-Sand & Filling grades",
+        "useCaseLabel": "Best Used For",
+        "useCaseValue": "Plastering, RCC slabs, brickwork & plinth filling",
+        "description": "Silt-controlled natural river sand and uniform M-Sand graded for smooth plastering, high-strength RCC pouring, brickwork, and site levelling.",
         "selectCta": "Add Reti to Quote",
-        "selectedCta": "Reti Added"
+        "selectedCta": "Reti Added",
+        "gradesHeading": "Available Sand Grades — tap to inspect:",
+        "grades": [
+          {
+            "id": "plaster",
+            "shortLabel": "Plaster Reti",
+            "title": "Plastering River Sand (પ્લાસ્ટર ઝીણી રેતી)",
+            "spec": "Fine (~1mm–2mm), smooth, silt-free screened river sand",
+            "useCase": "Interior & exterior wall plastering, smooth coats & tile bedding"
+          },
+          {
+            "id": "rcc",
+            "shortLabel": "RCC / Masonry",
+            "title": "Coarse RCC & Masonry Sand (કૉંક્રીટ / ચણતર મોટી રેતી)",
+            "spec": "Coarse (~2mm–4.75mm), sharp angular grains for strong cement bond",
+            "useCase": "RCC slabs, columns, beams, foundations & brick masonry"
+          },
+          {
+            "id": "msand",
+            "shortLabel": "M-Sand",
+            "title": "M-Sand / Manufactured Sand (એમ-સેન્ડ)",
+            "spec": "Uniform machine-crushed granite/basalt sand (Concrete & Plaster grades)",
+            "useCase": "High-strength RCC concrete & masonry alternative to river sand"
+          },
+          {
+            "id": "filling",
+            "shortLabel": "Filling Sand",
+            "title": "Filling / Levelling Sand (પુરાણ રેતી)",
+            "spec": "Clean pit / fill sand suited for fast base compaction",
+            "useCase": "Plinth filling, basement levelling, under-flooring & site grading"
+          }
+        ]
       },
       "eat": {
         "id": "eat",
         "index": "02",
-        "name": "Clay Bricks",
+        "name": "Bricks",
         "localName": "Eat / ઈંટ",
-        "gradeLabel": "Specification",
-        "gradeValue": "High-strength kiln-fired clay bricks",
-        "useCaseLabel": "Primary Uses",
+        "gradeLabel": "Brick Types",
+        "gradeValue": "Red Clay Bricks & Fly-Ash Bricks (on inquiry)",
+        "useCaseLabel": "Best Used For",
         "useCaseValue": "Load-bearing walls, partition masonry & compound walls",
-        "description": "Uniformly baked, sharp-edged clay bricks with high compressive strength and low transport breakage for faster masonry alignment.",
+        "description": "Uniformly baked, sharp-edged red clay bricks with high compressive strength and low transport breakage, plus fly-ash bricks supplied on inquiry.",
         "selectCta": "Add Bricks to Quote",
-        "selectedCta": "Bricks Added"
+        "selectedCta": "Bricks Added",
+        "gradesHeading": "Brick Variants Supplied:",
+        "grades": [
+          {
+            "id": "red-clay",
+            "shortLabel": "Red Clay Bricks",
+            "title": "High-Strength Red Clay Bricks (લાલ માટીની ઈંટ)",
+            "spec": "Uniformly kiln-fired clay bricks with sharp edges & low breakage",
+            "useCase": "Load-bearing walls, exterior brickwork & compound walls"
+          },
+          {
+            "id": "fly-ash",
+            "shortLabel": "Fly-Ash Bricks",
+            "title": "Fly-Ash Bricks (ફ્લાય-એશ ઈંટ — On Inquiry)",
+            "spec": "Uniform machine-pressed blocks available on prior site inquiry",
+            "useCase": "Multi-storey partitions, commercial masonry & thin plastering"
+          }
+        ]
       },
       "kapchi": {
         "id": "kapchi",
         "index": "03",
         "name": "Crushed Stone Grit",
         "localName": "Kapchi / કપચી",
-        "gradeLabel": "Sizes Supplied",
-        "gradeValue": "10mm & 20mm graded angular aggregate",
-        "useCaseLabel": "Primary Uses",
-        "useCaseValue": "Concrete beams, columns, foundations & road sub-base",
-        "description": "Hard crushed stone aggregate sorted cleanly into 10mm and 20mm fractions for dense concrete interlocking and structural durability.",
+        "gradeLabel": "Aggregate Spec",
+        "gradeValue": "6mm, 10mm, 20mm, 40mm Metal & Stone Dust",
+        "useCaseLabel": "Best Used For",
+        "useCaseValue": "RCC slabs, beams, foundations, paver bedding & road base",
+        "description": "Hard angular crushed stone aggregate screened cleanly across every standard Indian construction size from 6mm grit and 10mm/20mm RCC kapchi to 40mm metal and crusher stone dust.",
         "selectCta": "Add Kapchi to Quote",
-        "selectedCta": "Kapchi Added"
+        "selectedCta": "Kapchi Added",
+        "gradesHeading": "Available Kapchi Sizes — tap to inspect:",
+        "grades": [
+          {
+            "id": "6mm",
+            "shortLabel": "6mm Grit",
+            "title": "6mm Grit (૬ mm કપચી)",
+            "spec": "Fine 6mm nominal crushed stone grit (Kapchi Dana)",
+            "useCase": "Paver blocks, flooring screed, precast & thin concrete layers"
+          },
+          {
+            "id": "10mm",
+            "shortLabel": "10mm Kapchi",
+            "title": "10mm Kapchi (૧૦ mm કપચી)",
+            "spec": "Graded 10mm angular crushed stone aggregate",
+            "useCase": "Thin RCC slabs, lintels, staircases & dense rebar columns"
+          },
+          {
+            "id": "20mm",
+            "shortLabel": "20mm Kapchi",
+            "title": "20mm Kapchi (૨૦ mm કપચી — Standard)",
+            "spec": "Most common 20mm structural concrete aggregate",
+            "useCase": "Heavy RCC slabs, beams, footings & structural foundations"
+          },
+          {
+            "id": "40mm",
+            "shortLabel": "40mm Metal",
+            "title": "40mm Metal / Khadi (૪૦ mm મેટલ)",
+            "spec": "Heavy 40mm coarse crushed stone metal / khadi",
+            "useCase": "Road base (WBM / GSB), heavy foundation soling & mass concrete"
+          },
+          {
+            "id": "dust",
+            "shortLabel": "Stone Dust",
+            "title": "Crusher Stone Dust (સ્ટોન ડસ્ટ)",
+            "spec": "Fine screened crusher dust (Bhuko) for compact bedding",
+            "useCase": "Interlocking paver bedding, courtyard levelling & yard compaction"
+          }
+        ]
       },
       "tiles": {
         "id": "tiles",
@@ -116,9 +202,9 @@
         "name": "Ceramic Roofing Tiles",
         "localName": "સિરામિક રૂફિંગ ટાઇલ્સ",
         "gradeLabel": "Specification",
-        "gradeValue": "Weather-resistant ceramic roof tiles",
-        "useCaseLabel": "Primary Uses",
-        "useCaseValue": "Bungalow roofs, sloped roofs & monsoon sheds",
+        "gradeValue": "Weather-resistant sloped roof & shed tiles",
+        "useCaseLabel": "Best Used For",
+        "useCaseValue": "Bungalow sloped roofs, terrace sheds & monsoon protection",
         "description": "Durable ceramic roofing tiles engineered for Surat heat and heavy monsoon runoff with neat interlocking finish and long surface life.",
         "selectCta": "Add Tiles to Quote",
         "selectedCta": "Tiles Added"
@@ -231,7 +317,58 @@
     "sectionTitle": "WhatsApp Dispatch Builder",
     "sectionSubtitle": "Tap your materials, select vehicle or order scale, and enter your Surat site zone to generate a ready-to-send quote request for Dharmeshbhai Kacha (+91 99799 66877).",
     "stepMaterials": "1. Select Materials",
-    "stepMaterialsHint": "Tap one or more material blocks",
+    "stepMaterialsHint": "Tap one or more material blocks — select exact Reti & Kapchi grades below",
+    "retiGradePrompt": "Select Reti / Sand Grade:",
+    "kapchiGradePrompt": "Select Kapchi / Stone Grit Size:",
+    "gradeOptionalHint": "Choose one or more grades, or ask for advice",
+    "retiGrades": {
+      "plaster": {
+        "chip": "Plaster Reti (Zini)",
+        "messageLabel": "Plastering River Sand (Zini Reti)"
+      },
+      "rcc": {
+        "chip": "RCC / Masonry Reti",
+        "messageLabel": "Coarse RCC & Masonry Sand (Moti Reti)"
+      },
+      "msand": {
+        "chip": "M-Sand",
+        "messageLabel": "M-Sand (Manufactured Sand)"
+      },
+      "filling": {
+        "chip": "Filling Sand (Puran)",
+        "messageLabel": "Filling / Levelling Sand (Puran Reti)"
+      },
+      "advice": {
+        "chip": "Not Sure / Need Advice",
+        "messageLabel": "Not Sure / Need Advice"
+      }
+    },
+    "kapchiGrades": {
+      "6mm": {
+        "chip": "6mm Grit",
+        "messageLabel": "6mm Grit"
+      },
+      "10mm": {
+        "chip": "10mm Kapchi",
+        "messageLabel": "10mm Kapchi"
+      },
+      "20mm": {
+        "chip": "20mm Kapchi",
+        "messageLabel": "20mm Kapchi"
+      },
+      "40mm": {
+        "chip": "40mm Metal",
+        "messageLabel": "40mm Metal / Khadi"
+      },
+      "dust": {
+        "chip": "Stone Dust",
+        "messageLabel": "Crusher Stone Dust"
+      },
+      "advice": {
+        "chip": "Not Sure / Need Advice",
+        "messageLabel": "Not Sure / Need Advice"
+      }
+    },
     "stepLoadType": "2. Order Volume / Vehicle Scale",
     "loads": {
       "tractor": {
@@ -282,6 +419,11 @@
     "sectionKicker": "Local FAQ",
     "sectionTitle": "Bulk Discounts, Minimum Order & Surat Delivery FAQ",
     "items": [
+      {
+        "id": "sand-kapchi-grades",
+        "question": "Which grades of Reti (Sand) and Kapchi sizes do you supply in Surat?",
+        "answer": "We supply Fine Plastering River Sand (Zini Reti), Coarse RCC & Masonry Sand (Moti Reti), M-Sand (Manufactured Sand), and Filling Sand (Puran Reti), along with 6mm Grit, 10mm Kapchi, 20mm Kapchi, 40mm Metal / Khadi, and Crusher Stone Dust."
+      },
       {
         "id": "bulk-discount",
         "question": "Do you offer volume discounts on bulk wholesale orders in Surat?",

@@ -6,12 +6,20 @@ import {
   MessageCircle,
   RotateCcw,
 } from 'lucide-react';
-import type { LoadType, MaterialId, TranslationDictionary } from '../i18n/types';
+import type {
+  KapchiGradeId,
+  LoadType,
+  MaterialId,
+  RetiGradeId,
+  TranslationDictionary,
+} from '../i18n/types';
 import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
+  KAPCHI_GRADE_ORDER,
   LOAD_ORDER,
   MATERIAL_ORDER,
+  RETI_GRADE_ORDER,
   validateInquiry,
   type InquiryFormState,
 } from '../utils/inquiry';
@@ -21,6 +29,8 @@ interface WhatsAppInquiryBuilderProps {
   dict: TranslationDictionary;
   formState: InquiryFormState;
   onToggleMaterial: (id: MaterialId) => void;
+  onToggleRetiGrade: (grade: RetiGradeId) => void;
+  onToggleKapchiGrade: (grade: KapchiGradeId) => void;
   onLoadTypeChange: (loadType: LoadType) => void;
   onAreaChange: (area: string) => void;
   onNotesChange: (notes: string) => void;
@@ -31,6 +41,8 @@ export function WhatsAppInquiryBuilder({
   dict,
   formState,
   onToggleMaterial,
+  onToggleRetiGrade,
+  onToggleKapchiGrade,
   onLoadTypeChange,
   onAreaChange,
   onNotesChange,
@@ -80,7 +92,7 @@ export function WhatsAppInquiryBuilder({
   return (
     <RevealSection
       id="inquiry"
-      className="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-12 sm:py-16"
+      className="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
@@ -95,7 +107,7 @@ export function WhatsAppInquiryBuilder({
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Left 7 Cols: 16px-Radius Interactive Load & Area Estimator Card */}
           <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_1px_2px_rgba(13,13,13,0.04)] sm:p-7 lg:col-span-7">
             {/* Validation Error Banner (Explicit icon + text, never hue-only) */}
@@ -171,6 +183,89 @@ export function WhatsAppInquiryBuilder({
                   );
                 })}
               </div>
+
+              {/* Contextual Sub-Grade Selector Chips for Reti & Kapchi (8px radius) */}
+              {formState.materials.includes('reti') && (
+                <div
+                  data-testid="reti-grade-selector"
+                  className="mt-3.5 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-1">
+                    <span className="text-xs font-extrabold text-[var(--color-brand-black)]">
+                      {q.retiGradePrompt}
+                    </span>
+                    <span className="text-[11px] font-medium text-neutral-600">
+                      {q.gradeOptionalHint}
+                    </span>
+                  </div>
+                  <div
+                    role="group"
+                    aria-label={q.retiGradePrompt}
+                    className="mt-2.5 flex flex-wrap gap-2"
+                  >
+                    {RETI_GRADE_ORDER.map((gradeId) => {
+                      const isGradeSelected =
+                        formState.retiGrades.includes(gradeId);
+                      return (
+                        <button
+                          key={gradeId}
+                          type="button"
+                          onClick={() => onToggleRetiGrade(gradeId)}
+                          aria-pressed={isGradeSelected}
+                          className={`btn-mechanical min-h-[36px] rounded-[var(--radius-btn)] border px-3 py-1.5 text-xs font-bold whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
+                            isGradeSelected
+                              ? 'border-[var(--color-brand-red)] bg-[var(--color-brand-red)] text-white'
+                              : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-brand-black)] hover:border-[var(--color-brand-black)]'
+                          }`}
+                        >
+                          {q.retiGrades[gradeId].chip}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {formState.materials.includes('kapchi') && (
+                <div
+                  data-testid="kapchi-grade-selector"
+                  className="mt-3 rounded-[var(--radius-inner)] border border-[var(--color-border)] bg-[var(--color-bg)] p-3.5"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-1">
+                    <span className="text-xs font-extrabold text-[var(--color-brand-black)]">
+                      {q.kapchiGradePrompt}
+                    </span>
+                    <span className="text-[11px] font-medium text-neutral-600">
+                      {q.gradeOptionalHint}
+                    </span>
+                  </div>
+                  <div
+                    role="group"
+                    aria-label={q.kapchiGradePrompt}
+                    className="mt-2.5 flex flex-wrap gap-2"
+                  >
+                    {KAPCHI_GRADE_ORDER.map((gradeId) => {
+                      const isGradeSelected =
+                        formState.kapchiGrades.includes(gradeId);
+                      return (
+                        <button
+                          key={gradeId}
+                          type="button"
+                          onClick={() => onToggleKapchiGrade(gradeId)}
+                          aria-pressed={isGradeSelected}
+                          className={`btn-mechanical min-h-[36px] rounded-[var(--radius-btn)] border px-3 py-1.5 text-xs font-bold whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
+                            isGradeSelected
+                              ? 'border-[var(--color-brand-red)] bg-[var(--color-brand-red)] text-white'
+                              : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-brand-black)] hover:border-[var(--color-brand-black)]'
+                          }`}
+                        >
+                          {q.kapchiGrades[gradeId].chip}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </fieldset>
 
             {/* Step 2: 4-Option Order Scale Selector (10px-Radius Inner Cards) */}

@@ -115,16 +115,16 @@ export function Header({ lang, dict, onLanguageChange }: HeaderProps) {
               {dict.nav.materials}
             </a>
             <a
-              href="#estimator"
-              className="whitespace-nowrap shrink-0 py-1 text-neutral-700 hover:text-[var(--color-brand-black)] border-b-2 border-transparent hover:border-[var(--color-brand-red)] transition-colors duration-150"
-            >
-              {dict.nav.estimator}
-            </a>
-            <a
               href="#inquiry"
               className="whitespace-nowrap shrink-0 py-1 text-neutral-700 hover:text-[var(--color-brand-black)] border-b-2 border-transparent hover:border-[var(--color-brand-red)] transition-colors duration-150"
             >
               {dict.nav.inquiry}
+            </a>
+            <a
+              href="#estimator"
+              className="whitespace-nowrap shrink-0 py-1 text-neutral-700 hover:text-[var(--color-brand-black)] border-b-2 border-transparent hover:border-[var(--color-brand-red)] transition-colors duration-150"
+            >
+              {dict.nav.estimator}
             </a>
             <a
               href="#supply"
@@ -148,19 +148,6 @@ export function Header({ lang, dict, onLanguageChange }: HeaderProps) {
           >
             <button
               type="button"
-              onClick={() => onLanguageChange('en')}
-              aria-pressed={lang === 'en'}
-              aria-label={dict.nav.switchToEn}
-              className={`btn-mechanical rounded-[var(--radius-inner)] px-3.5 py-1.5 min-h-[34px] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
-                lang === 'en'
-                  ? 'bg-[var(--color-brand-red)] text-white'
-                  : 'bg-transparent text-[var(--color-brand-black)] hover:bg-[var(--color-border)]'
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
               onClick={() => onLanguageChange('gu')}
               aria-pressed={lang === 'gu'}
               aria-label={dict.nav.switchToGu}
@@ -171,6 +158,19 @@ export function Header({ lang, dict, onLanguageChange }: HeaderProps) {
               }`}
             >
               ગુજરાતી
+            </button>
+            <button
+              type="button"
+              onClick={() => onLanguageChange('en')}
+              aria-pressed={lang === 'en'}
+              aria-label={dict.nav.switchToEn}
+              className={`btn-mechanical rounded-[var(--radius-inner)] px-3.5 py-1.5 min-h-[34px] text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-black)] ${
+                lang === 'en'
+                  ? 'bg-[var(--color-brand-red)] text-white'
+                  : 'bg-transparent text-[var(--color-brand-black)] hover:bg-[var(--color-border)]'
+              }`}
+            >
+              English
             </button>
           </div>
         </div>

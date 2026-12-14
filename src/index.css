@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand-red: #E61E14;
+  --color-brand-red-hover: #C4170E;
+  --color-brand-red-dark: #C4170E;
+  --color-brand-black: #0D0D0D;
+  --color-bg: #F6F6F7;
+  --color-surface: #FFFFFF;
+  --color-border: #E4E4E7;
+  --color-text: #1F2328;
+
+  /* Strict Curved Corner Scale — NO 0px corners, NO 9999px pills */
+  --radius-card: 14px;
+  --radius-btn: 8px;
+  --radius-inner: 8px;
+  --radius-badge: 6px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html[lang="gu"] {
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle architectural grid motif inspired by the SC brick monogram */
+.bg-brick-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 13, 13, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0.035) 1px, transparent 1px);
+  background-size: 48px 24px;
+}
+
+/* Crisp physical button transitions: 160ms ease color/border shift + scale(0.98) press */
+.btn-mechanical {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn-mechanical:active {
+  transform: scale(0.98);
+}
+
+/* 180ms clean opacity transition for bilingual text switches */
+.lang-transition {
+  transition: opacity 180ms ease;
+}
+
+.lang-transition-fading {
+  opacity: 0.15;
+}
+
+/* One-time 10px upward settle on scroll via IntersectionObserver */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 220ms ease-out,
+    transform 220ms ease-out;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Normalize attached logo checkerboard background to clean white surface */
+.logo-clean-surface {
+  filter: brightness(1.18) contrast(1.42) saturate(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-mechanical,
+  .lang-transition,
+  .reveal-block {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

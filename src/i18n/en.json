@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "title": "SC Satshyam Carting Agent — Sand, Bricks & Kapchi in Surat",
+    "businessName": "SC Satshyam Carting Agent",
+    "altName": "Satyashyam Carting Agent",
+    "proprietorLabel": "Proprietor",
+    "proprietorName": "Dharmeshbhai Narsinhbhai Kacha",
+    "phoneDisplay": "+91 99799 66877",
+    "hoursShort": "Opens daily at 8:00 AM",
+    "locationShort": "Near Mashal Circle, Palanpur Road, Surat"
+  },
+  "nav": {
+    "materials": "Materials",
+    "estimator": "Estimator",
+    "supply": "Coverage & Proof",
+    "inquiry": "WhatsApp Quote",
+    "yard": "FAQ & Map",
+    "switchToEn": "Switch language to English",
+    "switchToGu": "Switch language to Gujarati",
+    "skipToContent": "Skip to main content"
+  },
+  "social": {
+    "kicker": "Yard Updates & Social Channels",
+    "title": "Follow Daily Stock & Dispatch Updates",
+    "subtitle": "Inspect fresh yard stock, brick grades, and recent site deliveries across Surat on our official Instagram and Facebook pages.",
+    "instagramLabel": "Instagram Business",
+    "instagramTitle": "@satshyam_carting",
+    "instagramDesc": "Fresh yard stock reels, graded Reti & Kapchi loads, and daily dispatch highlights from Palanpur Road.",
+    "instagramCta": "Open Instagram",
+    "facebookLabel": "Facebook Page",
+    "facebookTitle": "SC Satshyam Carting Agent",
+    "facebookDesc": "Connect with our local Surat construction community, check yard announcements, and message us directly.",
+    "facebookCta": "Open Facebook",
+    "followOnInstagram": "Visit SC Satshyam Carting Agent on Instagram",
+    "visitFacebook": "Visit SC Satshyam Carting Agent on Facebook"
+  },
+  "hero": {
+    "statusOpen": "Open Now • Dispatching in Surat",
+    "statusClosed": "Opens at 8:00 AM • WhatsApp Active",
+    "kickerCity": "Surat, Gujarat",
+    "kickerTenure": "10+ Years Established",
+    "kickerSupply": "Wholesale & Retail Carting",
+    "headline": "Graded River Sand, Clay Bricks & Kapchi Delivered Across Surat.",
+    "subheadline": "Wholesale dumper loads and retail building materials from our Mashal Circle, Palanpur Road yard. Reliable grading for RCC slabs, brickwork, plastering, and roofing.",
+    "primaryCta": "Get WhatsApp Quote",
+    "secondaryCta": "Call +91 99799 66877",
+    "yardPhotoAlt": "SC Satshyam Carting Agent building materials yard with stacked clay bricks, graded river sand, crushed stone grit, and red-and-white tipper dumper truck ready for dispatch",
+    "yardSpecLocation": "Palanpur Rd, Surat",
+    "yardSpecMode": "Bulk & Retail",
+    "yardSpecYears": "10+ Yrs",
+    "statYearsValue": "10+ Yrs",
+    "statYearsLabel": "Local Surat Operation",
+    "statGoogleValue": "5.0★",
+    "statGoogleLabel": "Google Reviews",
+    "statJustdialValue": "4.0★",
+    "statJustdialLabel": "Justdial Rating",
+    "statHoursValue": "8:00 AM",
+    "statHoursLabel": "Daily Yard Opening"
+  },
+  "materials": {
+    "sectionKicker": "Core Supply Catalog",
+    "sectionTitle": "Four Essential Civil Construction Materials",
+    "sectionSubtitle": "Filter by construction stage or select any material block to add it directly to the WhatsApp Dispatch Builder below.",
+    "selectedCountPrefix": "Selected for quote:",
+    "selectedCountSuffix": "material(s)",
+    "goToInquiry": "Open Dispatch Builder",
+    "filters": {
+      "all": "All Materials",
+      "rcc": "RCC & Concrete",
+      "masonry": "Masonry & Plaster",
+      "roofing": "Roofing"
+    },
+    "items": {
+      "reti": {
+        "id": "reti",
+        "index": "01",
+        "name": "River Sand",
+        "localName": "Reti / રેતી",
+        "gradeLabel": "Specification",
+        "gradeValue": "Clean, graded natural river sand",
+        "useCaseLabel": "Primary Uses",
+        "useCaseValue": "RCC slabs, smooth plastering & brickwork",
+        "description": "Silt-controlled graded construction sand screened for strong mortar bonding and clean RCC pouring across residential and commercial sites.",
+        "selectCta": "Add Reti to Quote",
+        "selectedCta": "Reti Added"
+      },
+      "eat": {
+        "id": "eat",
+        "index": "02",
+        "name": "Clay Bricks",
+        "localName": "Eat / ઈંટ",
+        "gradeLabel": "Specification",
+        "gradeValue": "High-strength kiln-fired clay bricks",
+        "useCaseLabel": "Primary Uses",
+        "useCaseValue": "Load-bearing walls, partition masonry & compound walls",
+        "description": "Uniformly baked, sharp-edged clay bricks with high compressive strength and low transport breakage for faster masonry alignment.",
+        "selectCta": "Add Bricks to Quote",
+        "selectedCta": "Bricks Added"
+      },
+      "kapchi": {
+        "id": "kapchi",
+        "index": "03",
+        "name": "Crushed Stone Grit",
+        "localName": "Kapchi / કપચી",
+        "gradeLabel": "Sizes Supplied",
+        "gradeValue": "10mm & 20mm graded angular aggregate",
+        "useCaseLabel": "Primary Uses",
+        "useCaseValue": "Concrete beams, columns, foundations & road sub-base",
+        "description": "Hard crushed stone aggregate sorted cleanly into 10mm and 20mm fractions for dense concrete interlocking and structural durability.",
+        "selectCta": "Add Kapchi to Quote",
+        "selectedCta": "Kapchi Added"
+      },
+      "tiles": {
+        "id": "tiles",
+        "index": "04",
+        "name": "Ceramic Roofing Tiles",
+        "localName": "સિરામિક રૂફિંગ ટાઇલ્સ",
+        "gradeLabel": "Specification",
+        "gradeValue": "Weather-resistant ceramic roof tiles",
+        "useCaseLabel": "Primary Uses",
+        "useCaseValue": "Bungalow roofs, sloped roofs & monsoon sheds",
+        "description": "Durable ceramic roofing tiles engineered for Surat heat and heavy monsoon runoff with neat interlocking finish and long surface life.",
+        "selectCta": "Add Tiles to Quote",
+        "selectedCta": "Tiles Added"
+      }
+    }
+  },
+  "estimator": {
+    "sectionKicker": "Site Quantity Calculator",
+    "sectionTitle": "Quick Material & Load Estimator",
+    "sectionSubtitle": "Estimate approximate Brass (100 cu.ft.) or unit counts for your site work, then load the result directly into your WhatsApp inquiry.",
+    "taskLabel": "1. Construction Work Type",
+    "areaLabel": "2. Approximate Area (sq. ft.)",
+    "areaUnitShort": "sq. ft.",
+    "presetsLabel": "Quick area presets:",
+    "resultTitle": "Estimated Material Requirement",
+    "recommendedLoadLabel": "Suggested Vehicle / Load Scale",
+    "disclaimer": "Standard civil thumb-rule estimate (1 Brass = 100 cu.ft.). Confirm exact site quantity and volume pricing on WhatsApp.",
+    "applyCta": "Use Estimate in WhatsApp Inquiry",
+    "appliedNote": "Estimate loaded into inquiry form below.",
+    "units": {
+      "brass": "Brass",
+      "bricks": "Bricks",
+      "tiles": "Tiles"
+    },
+    "tasks": {
+      "rcc": {
+        "label": "RCC Slab Pour",
+        "spec": "5-inch M20 slab (Reti + 20mm Kapchi)"
+      },
+      "masonry": {
+        "label": "Brick Wall Masonry",
+        "spec": "9-inch wall (Clay Bricks + Reti)"
+      },
+      "plaster": {
+        "label": "Wall Plastering",
+        "spec": "15mm smooth plaster (Screened Reti)"
+      },
+      "roofing": {
+        "label": "Ceramic Roof Tiling",
+        "spec": "Pitched roof with 5% overlap allowance"
+      }
+    }
+  },
+  "process": {
+    "sectionKicker": "How Dispatch Works",
+    "sectionTitle": "Three Steps From Rate Request to Site Unloading",
+    "steps": [
+      {
+        "index": "01",
+        "title": "Select Materials & Area",
+        "desc": "Pick Reti, Eat, Kapchi, or Roofing Tiles and share your Surat site landmark on WhatsApp or call."
+      },
+      {
+        "index": "02",
+        "title": "Direct Rate Confirmation",
+        "desc": "Get same-day wholesale or retail rates directly from proprietor Dharmeshbhai with volume negotiation."
+      },
+      {
+        "index": "03",
+        "title": "Yard Dispatch From 8:00 AM",
+        "desc": "Cleanly measured dumper or tractor loads dispatched promptly from our Mashal Circle yard."
+      }
+    ],
+    "zonesLabel": "Active Surat Delivery Zones — tap any area to start a quote:",
+    "zonesHint": "Serving Rander – Palanpur Patia belt & greater Surat"
+  },
+  "supplyProof": {
+    "sectionKicker": "Wholesale & Retail Carting",
+    "sectionTitle": "Built for Site Contractors & Surat Homeowners",
+    "wholesaleTitle": "Wholesale Bulk Loads",
+    "wholesaleTag": "Dumper & Tractor Supply",
+    "wholesaleDesc": "Scheduled bulk carting for residential projects, builders, and civil contractors across Surat with direct volume discounts on negotiation.",
+    "wholesalePoints": [
+      "Full dumper and tractor-trolley dispatch from 8:00 AM",
+      "Direct rate negotiation with proprietor on multi-load orders",
+      "Consistent grading across repeat slab and masonry deliveries"
+    ],
+    "retailTitle": "Retail & Renovation Orders",
+    "retailTag": "Homeowner Friendly",
+    "retailDesc": "Exact quantities for home repairs, terrace waterproofing, compound walls, and single-room extensions without minimum bulk lock-in.",
+    "retailPoints": [
+      "Mixed material loads coordinated to your site lane",
+      "Clear rate confirmation on WhatsApp or call before dispatch",
+      "Fast delivery across Palanpur Patia, Rander, Adajan & nearby areas"
+    ],
+    "reputationKicker": "Verified Local Reputation",
+    "reputationTitle": "Trusted Across Surat for 10+ Years",
+    "googleRatingValue": "5.0 ★",
+    "googleRatingLabel": "Google Rating",
+    "googleQuoteOriginal": "\"Ek number reti, eat, kapchi che\"",
+    "googleQuoteTranslation": "Top-quality sand, bricks, and stone grit.",
+    "googleQuoteAttribution": "Verified Surat Customer Review on Google",
+    "justdialRatingValue": "4.0 ★",
+    "justdialRatingLabel": "Justdial Rating",
+    "justdialNote": "Established local supplier under proprietor Dharmeshbhai N. Kacha.",
+    "tenureValue": "10+ Years",
+    "tenureLabel": "Local Operation in Surat",
+    "specsTitle": "Operational Yard Specifications",
+    "specProprietorLabel": "Proprietor",
+    "specProprietorValue": "Dharmeshbhai N. Kacha",
+    "specExperienceLabel": "Experience",
+    "specExperienceValue": "10+ Years in Surat",
+    "specLandmarkLabel": "Landmark",
+    "specLandmarkValue": "Near Mashal Circle, Palanpur Rd",
+    "specHoursLabel": "Operating Hours",
+    "specHoursValue": "Opens daily at 8:00 AM"
+  },
+  "inquiry": {
+    "sectionKicker": "Load & Area Dispatch Slip",
+    "sectionTitle": "WhatsApp Dispatch Builder",
+    "sectionSubtitle": "Tap your materials, select vehicle or order scale, and enter your Surat site zone to generate a ready-to-send quote request for Dharmeshbhai Kacha (+91 99799 66877).",
+    "stepMaterials": "1. Select Materials",
+    "stepMaterialsHint": "Tap one or more material blocks",
+    "stepLoadType": "2. Order Volume / Vehicle Scale",
+    "loads": {
+      "tractor": {
+        "label": "Tractor Load",
+        "hint": "Standard site trolley"
+      },
+      "dumper": {
+        "label": "1 Dumper (Bulk)",
+        "hint": "Wholesale bulk load"
+      },
+      "project": {
+        "label": "Multi-Dumper Project",
+        "hint": "Volume discount rates"
+      },
+      "retail": {
+        "label": "Retail Qty",
+        "hint": "Repairs & small qty"
+      }
+    },
+    "stepArea": "3. Site Location in Surat",
+    "areaPlaceholder": "e.g. Palanpur Patia, Rander, Adajan, Jahangirpura...",
+    "areaQuickLabel": "Common delivery zones:",
+    "stepNotes": "4. Quantity or Delivery Timing Notes (Optional)",
+    "notesPlaceholder": "e.g. 20mm kapchi, morning 9 AM unloading",
+    "submitCta": "Send Quote Request on WhatsApp →",
+    "copyCta": "Copy Message",
+    "copiedCta": "Message Copied",
+    "resetCta": "Clear",
+    "previewTitle": "Live WhatsApp Dispatch Preview",
+    "previewRecipient": "To: Dharmeshbhai Kacha · SC Satshyam Carting Agent (+91 99799 66877)",
+    "previewEmptyHint": "Select at least one material and enter your Surat site location to preview your WhatsApp quote.",
+    "errors": {
+      "heading": "Please complete the required fields before sending:",
+      "materialsRequired": "Select at least one building material (Reti, Eat, Kapchi, or Ceramic Roofing Tiles).",
+      "areaRequired": "Enter or select your Surat delivery zone."
+    },
+    "whatsappTemplate": {
+      "greeting": "Namaste Dharmeshbhai, I need a quote from SC Satshyam Carting Agent:",
+      "materialsLabel": "Materials",
+      "loadTypeLabel": "Order Size",
+      "areaLabel": "Delivery Area",
+      "notesLabel": "Notes",
+      "closing": "Please share today's best rate and earliest dispatch time. Thank you."
+    },
+    "quickWhatsAppGreeting": "Namaste Dharmeshbhai, I need a building materials quote from SC Satshyam Carting Agent in Surat."
+  },
+  "faq": {
+    "sectionKicker": "Local FAQ",
+    "sectionTitle": "Bulk Discounts, Minimum Order & Surat Delivery FAQ",
+    "items": [
+      {
+        "id": "bulk-discount",
+        "question": "Do you offer volume discounts on bulk wholesale orders in Surat?",
+        "answer": "Yes. Civil contractors, builders, and multi-load residential projects get direct wholesale pricing and volume discounts negotiated directly with proprietor Dharmeshbhai Narsinhbhai Kacha."
+      },
+      {
+        "id": "minimum-order",
+        "question": "Is there a minimum order quantity, or do you supply retail orders too?",
+        "answer": "There is no strict bulk minimum. Alongside full bulk dumper loads, we supply single tractor trolley loads and smaller retail quantities for home repairs, terrace work, plastering, and compound walls."
+      },
+      {
+        "id": "delivery-areas",
+        "question": "Which areas of Surat do you deliver building materials to?",
+        "answer": "From our Mashal Circle, Palanpur Road yard, we provide fast daily dispatch across Palanpur Patia, Ramnagar, Rander, Sima Nagar, Adajan, Jahangirpura, Pal, Vesu, and nearby Surat construction sites."
+      },
+      {
+        "id": "yard-timings",
+        "question": "What are your yard opening timings near Mashal Circle, Palanpur Road?",
+        "answer": "Our yard opens daily at 8:00 AM and dispatches through 8:00 PM IST. You can send a WhatsApp inquiry anytime on +91 99799 66877 to lock in morning loading slots."
+      }
+    ]
+  },
+  "yard": {
+    "sectionKicker": "Yard Location & Hours",
+    "sectionTitle": "Visit Our Palanpur Road Yard in Surat",
+    "sectionSubtitle": "Conveniently located near Mashal Circle serving Palanpur Patia, Rander, Ramnagar, Sima Nagar, Adajan, and Jahangirpura.",
+    "addressLabel": "Yard Address",
+    "addressFull": "Near Mashal Circle, Palanpur Road, Rander / Sima Nagar, Ramnagar – Palanpur Patia Area, Surat, Gujarat",
+    "landmarkLabel": "Primary Landmark",
+    "landmarkValue": "Near Mashal Circle, Palanpur Road",
+    "hoursLabel": "Operating Hours",
+    "hoursValue": "Opens daily at 8:00 AM",
+    "contactLabel": "Phone & WhatsApp",
+    "proprietorLabel": "Proprietor",
+    "directionsCta": "Get Directions on Google Maps",
+    "callCta": "Call Yard Desk",
+    "mapTitle": "Map centered on Mashal Circle, Palanpur Road, Surat"
+  },
+  "footer": {
+    "tagline": "Wholesale & retail building materials carting agent serving Surat contractors and homeowners for 10+ years.",
+    "quickLinksTitle": "Sections",
+    "contactTitle": "Direct Yard Contact",
+    "socialTitle": "Connect Online",
+    "hoursNote": "Opens daily at 8:00 AM",
+    "copyright": "SC Satshyam Carting Agent (Satyashyam Carting Agent). Surat, Gujarat."
+  },
+  "mobileBar": {
+    "callNow": "Call Now",
+    "whatsapp": "WhatsApp Quote"
+  },
+  "areas": [
+    { "id": "palanpur-patia", "label": "Palanpur Patia" },
+    { "id": "rander", "label": "Rander" },
+    { "id": "adajan", "label": "Adajan" },
+    { "id": "jahangirpura", "label": "Jahangirpura" },
+    { "id": "ramnagar", "label": "Ramnagar" },
+    { "id": "sima-nagar", "label": "Sima Nagar" },
+    { "id": "pal", "label": "Pal" },
+    { "id": "vesu", "label": "Vesu" }
+  ]
+}
